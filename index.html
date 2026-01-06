@@ -71,6 +71,7 @@
             display: flex;
             align-items: center;
             gap: 20px;
+            cursor: pointer;
         }
 
         .logo-circle {
@@ -85,6 +86,16 @@
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
             position: relative;
             overflow: hidden;
+            animation: rotateLogo 20s linear infinite;
+        }
+
+        @keyframes rotateLogo {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         .logo-initial {
@@ -135,7 +146,7 @@
             display: flex;
             justify-content: center;
             list-style: none;
-            gap: 30px;
+            gap: 20px;
         }
 
         nav ul li a {
@@ -196,10 +207,32 @@
             color: #00f2ea;
         }
 
-        /* Categories Section */
+        .social-icon-small.whatsapp:hover {
+            background: #25D366;
+            border-color: #25D366;
+            color: white;
+        }
+
+        /* Categories Section with Background Logo */
         .categories-section {
             padding: 80px 0;
             background: #111;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .categories-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200"><text x="50%" y="50%" font-family="Arial" font-size="60" font-weight="bold" fill="rgba(212, 175, 55, 0.05)" text-anchor="middle" dy=".3em">Aura</text></svg>');
+            background-repeat: repeat;
+            background-size: 400px;
+            opacity: 0.1;
+            pointer-events: none;
         }
 
         .section-title {
@@ -208,6 +241,7 @@
             margin-bottom: 50px;
             color: #d4af37;
             position: relative;
+            z-index: 1;
         }
 
         .section-title:after {
@@ -226,6 +260,8 @@
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
             margin-top: 40px;
+            position: relative;
+            z-index: 1;
         }
 
         .category-card {
@@ -240,6 +276,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
+            cursor: pointer;
         }
 
         .category-card:hover {
@@ -249,27 +286,27 @@
         }
 
         .category-card:nth-child(1) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border-color: #d4af37;
         }
 
         .category-card:nth-child(2) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border-color: #d4af37;
         }
 
         .category-card:nth-child(3) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border-color: #d4af37;
         }
 
         .category-card:nth-child(4) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border-color: #d4af37;
         }
 
         .category-card:nth-child(5) {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border-color: #d4af37;
         }
 
@@ -299,6 +336,75 @@
             line-height: 1.6;
             max-width: 300px;
             margin: 0 auto;
+        }
+
+        /* Category Pages */
+        .category-page {
+            min-height: 100vh;
+            padding: 100px 0 60px;
+            position: relative;
+        }
+
+        .category-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 200 200"><text x="50%" y="50%" font-family="Arial" font-size="60" font-weight="bold" fill="rgba(212, 175, 55, 0.03)" text-anchor="middle" dy=".3em">Aura</text></svg>');
+            background-repeat: repeat;
+            background-size: 400px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .category-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-header-icon {
+            font-size: 80px;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .category-header h1 {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .category-header p {
+            font-size: 18px;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Back to Categories Button */
+        .back-to-categories {
+            display: inline-block;
+            background: #d4af37;
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 30px 0;
+            transition: all 0.3s;
+            border: 2px solid #d4af37;
+        }
+
+        .back-to-categories:hover {
+            background: transparent;
+            color: #d4af37;
+            transform: translateY(-3px);
         }
 
         /* Admin Panel */
@@ -804,6 +910,12 @@
             background: #000000;
             border-color: #000000;
             color: #00f2ea;
+        }
+
+        .social-icon-small-box.whatsapp:hover {
+            background: #25D366;
+            border-color: #25D366;
+            color: white;
         }
 
         .social-contact-text {
@@ -1353,7 +1465,7 @@
     <header>
         <div class="container">
             <div class="header-content">
-                <div class="logo-container">
+                <div class="logo-container" onclick="goToHome()">
                     <div class="logo-circle" id="logoCircle">
                         <div class="logo-initial">A</div>
                         <img id="logoImage" src="" alt="Aura Collection Logo">
@@ -1366,11 +1478,11 @@
                 
                 <nav>
                     <ul>
-                        <li><a href="#home" class="active">Home</a></li>
-                        <li><a href="#categories">Categories</a></li>
-                        <li><a href="#products">Products</a></li>
+                        <li><a href="#home" class="active" onclick="showHomePage()">Home</a></li>
+                        <li><a href="#categories" onclick="showCategoriesPage()">Categories</a></li>
+                        <li><a href="#products" onclick="showProductsPage()">Products</a></li>
                         <li><a href="#admin" onclick="toggleAdminPanel()">Admin Panel</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#contact" onclick="showContactPage()">Contact</a></li>
                     </ul>
                 </nav>
                 
@@ -1384,17 +1496,45 @@
                     <a href="https://tiktok.com/@usman14211" class="social-icon-small tiktok" target="_blank" title="TikTok">
                         <i class="fab fa-tiktok"></i>
                     </a>
+                    <a href="https://wa.me/923057067726" class="social-icon-small whatsapp" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Categories Section -->
-    <section class="categories-section" id="categories">
+    <!-- Home Page -->
+    <div id="homePage" class="category-page">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1>Welcome to Aura Collection</h1>
+                <p>Premium Gents Jewelry crafted for the modern man. Luxury meets masculinity in every piece.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Browse Categories
+                </a>
+            </div>
+            
+            <!-- Featured Products -->
+            <div class="products-section">
+                <h2 class="section-title">Featured Products</h2>
+                <div class="products-grid" id="featuredProductsContainer">
+                    <!-- Featured products will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categoriesPage" class="categories-section" style="display: none;">
         <div class="container">
             <h2 class="section-title">Our Categories</h2>
             <div class="categories-grid">
-                <div class="category-card">
+                <div class="category-card" onclick="showCategoryPage('bracelets')">
                     <div class="category-content">
                         <div class="category-icon">
                             <i class="fas fa-gem"></i>
@@ -1406,7 +1546,7 @@
                     </div>
                 </div>
                 
-                <div class="category-card">
+                <div class="category-card" onclick="showCategoryPage('rings')">
                     <div class="category-content">
                         <div class="category-icon">
                             <i class="fas fa-ring"></i>
@@ -1418,7 +1558,7 @@
                     </div>
                 </div>
                 
-                <div class="category-card">
+                <div class="category-card" onclick="showCategoryPage('chains')">
                     <div class="category-content">
                         <div class="category-icon">
                             <i class="fas fa-link"></i>
@@ -1430,7 +1570,7 @@
                     </div>
                 </div>
                 
-                <div class="category-card">
+                <div class="category-card" onclick="showCategoryPage('watches')">
                     <div class="category-content">
                         <div class="category-icon">
                             <i class="fas fa-clock"></i>
@@ -1442,7 +1582,7 @@
                     </div>
                 </div>
                 
-                <div class="category-card">
+                <div class="category-card" onclick="showCategoryPage('cufflinks')">
                     <div class="category-content">
                         <div class="category-icon">
                             <i class="fas fa-cufflinks"></i>
@@ -1455,7 +1595,201 @@
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <!-- Individual Category Pages -->
+    <div id="braceletsPage" class="category-page" style="display: none;">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h1>Bracelets Collection</h1>
+                <p>Discover our exclusive collection of premium bracelets designed for the modern gentleman.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Back to Categories
+                </a>
+            </div>
+            
+            <div class="products-grid" id="braceletsProducts">
+                <!-- Bracelets products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="ringsPage" class="category-page" style="display: none;">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <h1>Rings Collection</h1>
+                <p>Explore our stunning collection of rings that make a bold statement.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Back to Categories
+                </a>
+            </div>
+            
+            <div class="products-grid" id="ringsProducts">
+                <!-- Rings products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="chainsPage" class="category-page" style="display: none;">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h1>Chains & Necklaces Collection</h1>
+                <p>Browse our premium collection of chains and necklaces for every occasion.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Back to Categories
+                </a>
+            </div>
+            
+            <div class="products-grid" id="chainsProducts">
+                <!-- Chains products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="watchesPage" class="category-page" style="display: none;">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h1>Watches Collection</h1>
+                <p>Discover our exquisite collection of luxury watches.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Back to Categories
+                </a>
+            </div>
+            
+            <div class="products-grid" id="watchesProducts">
+                <!-- Watches products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="cufflinksPage" class="category-page" style="display: none;">
+        <div class="container">
+            <div class="category-header">
+                <div class="category-header-icon">
+                    <i class="fas fa-cufflinks"></i>
+                </div>
+                <h1>Cufflinks Collection</h1>
+                <p>Explore our elegant collection of cufflinks for formal occasions.</p>
+                
+                <a href="#categories" class="back-to-categories" onclick="showCategoriesPage()">
+                    Back to Categories
+                </a>
+            </div>
+            
+            <div class="products-grid" id="cufflinksProducts">
+                <!-- Cufflinks products will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="productsPage" class="products-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">All Products</h2>
+            <div class="products-grid" id="allProductsContainer">
+                <!-- All products will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" style="display: none;">
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Aura Collection</h3>
+                        <p>Premium Gents Jewelry crafted for the modern man. Luxury meets masculinity in every piece.</p>
+                        
+                        <!-- Small Social Media Contact Box -->
+                        <div class="social-contact-box">
+                            <h4><i class="fas fa-share-alt"></i> Follow Us</h4>
+                            <div class="social-icons-small">
+                                <a href="https://www.facebook.com/share/16tQ61986W/" class="social-icon-small-box facebook" target="_blank" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com/auracollection194?igsh=OXRwMHpjM2J3czI0" class="social-icon-small-box instagram" target="_blank" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://tiktok.com/@usman14211" class="social-icon-small-box tiktok" target="_blank" title="TikTok">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                <a href="https://wa.me/923057067726" class="social-icon-small-box whatsapp" target="_blank" title="WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                            <p class="social-contact-text">
+                                Stay connected for latest collections and exclusive offers.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Contact Information</h3>
+                        <p><i class="fas fa-envelope"></i> <span id="footerEmail">rr3221676@gmail.com</span></p>
+                        <p><i class="fas fa-phone"></i> <span id="footerPhone">+1 (555) 123-4567</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">123 Luxury Avenue, New York, NY</span></p>
+                        
+                        <!-- Business Hours -->
+                        <div style="margin-top: 20px;">
+                            <h4 style="color: #d4af37; margin-bottom: 10px;">Business Hours</h4>
+                            <p>Monday - Thursday: 9AM - 12PM</p>
+                            <p>Saturday-Sunday: 24H</p>
+                            <p>FRIDAY: Closed</p>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <a href="#home" onclick="showHomePage()">Home</a>
+                        <a href="#categories" onclick="showCategoriesPage()">Categories</a>
+                        <a href="#products" onclick="showProductsPage()">Products</a>
+                        <a href="#admin" onclick="toggleAdminPanel()">Admin Login</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Customer Support</h3>
+                        <p>Email notifications for all orders</p>
+                        <p>24/7 Customer Support</p>
+                        <p>Secure Payment</p>
+        
+                        
+                        <div style="margin-top: 20px;">
+                            <p><strong>Need Help?</strong></p>
+                            <p>Contact us via email or phone for any inquiries about our products or orders.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2024 Aura Collection - Gents Jewelry. All rights reserved.</p>
+                    <p style="margin-top: 10px; font-size: 12px;">
+                        Follow us: 
+                        <a href="https://www.facebook.com/share/16tQ61986W/" target="_blank" style="color: #d4af37;">Facebook</a> | 
+                        <a href="https://www.instagram.com/auracollection194?igsh=OXRwMHpjM2J3czI0" target="_blank" style="color: #d4af37;">Instagram</a> | 
+                        <a href="https://tiktok.com/@usman14211" target="_blank" style="color: #d4af37;">TikTok</a> |
+                        <a href="https://wa.me/923057067726" target="_blank" style="color: #d4af37;">WhatsApp</a>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
 
     <!-- Admin Panel -->
     <div class="container">
@@ -1749,6 +2083,39 @@
                 </div>
             </form>
             
+            <!-- Admin Orders Section -->
+            <div class="admin-orders-control">
+                <h3><i class="fas fa-shopping-cart"></i> Order Management</h3>
+                <p>Total Orders: <strong id="totalOrdersCount">0</strong></p>
+                <div class="admin-order-actions">
+                    <button class="btn btn-secondary" onclick="refreshOrdersList()">
+                        <i class="fas fa-sync-alt"></i> Refresh Orders
+                    </button>
+                    <button class="btn btn-danger order-delete-btn" onclick="deleteAllOrders()">
+                        <i class="fas fa-trash"></i> Delete All Orders
+                    </button>
+                </div>
+                
+                <div style="overflow-x: auto; margin-top: 20px;">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTable">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
             <!-- Admin Settings -->
             <div class="admin-settings">
                 <div class="admin-settings-header">
@@ -1818,16 +2185,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Products Section -->
-    <section class="products-section" id="products">
-        <div class="container">
-            <h2 class="section-title">Our Products</h2>
-            <div class="products-grid" id="productsContainer">
-                <!-- Products will be dynamically added here -->
-            </div>
-        </div>
-    </section>
 
     <!-- Order Modal -->
     <div class="modal-overlay" id="orderModal">
@@ -2013,84 +2370,6 @@
         </div>
     </div>
 
-    <!-- Footer with Contact & Social Media -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Aura Collection</h3>
-                    <p>Premium Gents Jewelry crafted for the modern man. Luxury meets masculinity in every piece.</p>
-                    
-                    <!-- Small Social Media Contact Box -->
-                    <div class="social-contact-box">
-                        <h4><i class="fas fa-share-alt"></i> Follow Us</h4>
-                        <div class="social-icons-small">
-                            <a href="https://www.facebook.com/share/16tQ61986W/" class="social-icon-small-box facebook" target="_blank" title="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="https://www.instagram.com/auracollection194?igsh=OXRwMHpjM2J3czI0" class="social-icon-small-box instagram" target="_blank" title="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="https://tiktok.com/@usman14211" class="social-icon-small-box tiktok" target="_blank" title="TikTok">
-                                <i class="fab fa-tiktok"></i>
-                            </a>
-                        </div>
-                        <p class="social-contact-text">
-                            Stay connected for latest collections and exclusive offers.
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Contact Information</h3>
-                    <p><i class="fas fa-envelope"></i> <span id="footerEmail">rr3221676@gmail.com</span></p>
-                    <p><i class="fas fa-phone"></i> <span id="footerPhone">+1 (555) 123-4567</span></p>
-                    <p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">123 Luxury Avenue, New York, NY</span></p>
-                    
-                    <!-- Business Hours -->
-                    <div style="margin-top: 20px;">
-                        <h4 style="color: #d4af37; margin-bottom: 10px;">Business Hours</h4>
-                        <p>Monday - Friday: 9AM - 6PM</p>
-                        <p>Saturday: 10AM - 4PM</p>
-                        <p>Sunday: Closed</p>
-                    </div>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <a href="#home">Home</a>
-                    <a href="#categories">Categories</a>
-                    <a href="#products">Products</a>
-                    <a href="#admin" onclick="toggleAdminPanel()">Admin Login</a>
-                    <a href="#contact">Contact Us</a>
-                </div>
-                
-                <div class="footer-column">
-                    <h3>Customer Support</h3>
-                    <p>Email notifications for all orders</p>
-                    <p>24/7 Customer Support</p>
-                    <p>Secure Payment</p>
-                    <p>Free Shipping over $500</p>
-                    
-                    <div style="margin-top: 20px;">
-                        <p><strong>Need Help?</strong></p>
-                        <p>Contact us via email or phone for any inquiries about our products or orders.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>&copy; 2024 Aura Collection - Gents Jewelry. All rights reserved.</p>
-                <p style="margin-top: 10px; font-size: 12px;">
-                    Follow us: 
-                    <a href="https://www.facebook.com/share/16tQ61986W/" target="_blank" style="color: #d4af37;">Facebook</a> | 
-                    <a href="https://www.instagram.com/auracollection194?igsh=OXRwMHpjM2J3czI0" target="_blank" style="color: #d4af37;">Instagram</a> | 
-                    <a href="https://tiktok.com/@usman14211" target="_blank" style="color: #d4af37;">TikTok</a>
-                </p>
-            </div>
-        </div>
-    </footer>
-
     <!-- Notification -->
     <div class="notification" id="notification"></div>
 
@@ -2103,6 +2382,7 @@
         let editProductId = null;
         let currentStockTab = 'all';
         let productsWithStock = [];
+        let currentPage = 'home';
         
         // Admin settings
         let adminSettings = JSON.parse(localStorage.getItem('aura_admin_settings')) || {
@@ -2118,6 +2398,72 @@
 
         // Orders data
         let orders = JSON.parse(localStorage.getItem('aura_orders')) || [];
+
+        // ========== PAGE NAVIGATION FUNCTIONS ==========
+        function goToHome() {
+            showHomePage();
+        }
+
+        function showHomePage() {
+            hideAllPages();
+            document.getElementById('homePage').style.display = 'block';
+            currentPage = 'home';
+            updateNavActive('home');
+            loadFeaturedProducts();
+        }
+
+        function showCategoriesPage() {
+            hideAllPages();
+            document.getElementById('categoriesPage').style.display = 'block';
+            currentPage = 'categories';
+            updateNavActive('categories');
+        }
+
+        function showCategoryPage(category) {
+            hideAllPages();
+            const pageId = category + 'Page';
+            document.getElementById(pageId).style.display = 'block';
+            currentPage = category;
+            updateNavActive('categories');
+            loadCategoryProducts(category);
+        }
+
+        function showProductsPage() {
+            hideAllPages();
+            document.getElementById('productsPage').style.display = 'block';
+            currentPage = 'products';
+            updateNavActive('products');
+            loadAllProducts();
+        }
+
+        function showContactPage() {
+            hideAllPages();
+            document.getElementById('contactPage').style.display = 'block';
+            currentPage = 'contact';
+            updateNavActive('contact');
+        }
+
+        function hideAllPages() {
+            const pages = [
+                'homePage', 'categoriesPage', 'productsPage', 'contactPage',
+                'braceletsPage', 'ringsPage', 'chainsPage', 'watchesPage', 'cufflinksPage'
+            ];
+            pages.forEach(page => {
+                const element = document.getElementById(page);
+                if (element) element.style.display = 'none';
+            });
+        }
+
+        function updateNavActive(page) {
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`nav a[onclick*="${page}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
 
         // ========== LOGO MANAGEMENT ==========
         function showLogoFileUpload() {
@@ -2382,6 +2728,7 @@
                 displayStockTable();
                 updateStockCalculations();
                 updateAdminSettingsDisplay();
+                displayAdminOrders();
             }
         }
 
@@ -2890,12 +3237,62 @@
             }
         }
 
-        // ========== DISPLAY FUNCTIONS ==========
-        function displayProducts() {
-            const container = document.getElementById('productsContainer');
+        // ========== PRODUCT DISPLAY FUNCTIONS ==========
+        function loadFeaturedProducts() {
+            const container = document.getElementById('featuredProductsContainer');
             container.innerHTML = '';
             
-            if (!products || !Array.isArray(products) || products.length === 0) {
+            const featuredProducts = products.slice(0, 6); // Show first 6 products as featured
+            
+            if (featuredProducts.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #999;">
+                        <i class="fas fa-gem" style="font-size: 64px; margin-bottom: 20px; color: #d4af37;"></i>
+                        <h3 style="color: #d4af37; margin-bottom: 15px;">No Featured Products</h3>
+                        <p>Add products through the admin panel to display them here.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            featuredProducts.forEach(product => {
+                if (!product || !product.name || !product.description) return;
+                
+                const productCard = createProductCard(product);
+                container.appendChild(productCard);
+            });
+        }
+
+        function loadCategoryProducts(category) {
+            const container = document.getElementById(category + 'Products');
+            container.innerHTML = '';
+            
+            const categoryProducts = products.filter(p => p.category === category);
+            
+            if (categoryProducts.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #999;">
+                        <i class="fas fa-gem" style="font-size: 64px; margin-bottom: 20px; color: #d4af37;"></i>
+                        <h3 style="color: #d4af37; margin-bottom: 15px;">No Products in this Category</h3>
+                        <p>Add products in this category through the admin panel.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            categoryProducts.forEach(product => {
+                if (!product || !product.name || !product.description) return;
+                
+                const productCard = createProductCard(product);
+                container.appendChild(productCard);
+            });
+        }
+
+        function loadAllProducts() {
+            const container = document.getElementById('allProductsContainer');
+            container.innerHTML = '';
+            
+            if (products.length === 0) {
                 container.innerHTML = `
                     <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: #999;">
                         <i class="fas fa-gem" style="font-size: 64px; margin-bottom: 20px; color: #d4af37;"></i>
@@ -2909,27 +3306,44 @@
             products.forEach(product => {
                 if (!product || !product.name || !product.description) return;
                 
-                const productCard = document.createElement('div');
-                productCard.className = 'product-card';
-                productCard.innerHTML = `
-                    <div class="product-image">
-                        <img src="${product.image || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNkNGFlMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5iYPC90ZXh0Pjwvc3ZnPg=='}" alt="${product.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNkNGFlMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5iYPC90ZXh0Pjwvc3ZnPg=='">
-                    </div>
-                    <div class="product-info">
-                        <div class="product-category">${getCategoryName(product.category)}</div>
-                        <h3 class="product-title">${product.name}</h3>
-                        <p>${product.description}</p>
-                        <div class="product-price">Rs ${product.price || 0}</div>
-                        <div class="product-actions">
-                            <button class="btn btn-primary btn-small" onclick="openOrderModal(${product.id})">Order Now</button>
-                            ${product.stock < 10 ? `<span style="color: #ff4444; font-size: 12px;">Low Stock: ${product.stock}</span>` : ''}
-                        </div>
-                    </div>
-                `;
+                const productCard = createProductCard(product);
                 container.appendChild(productCard);
             });
         }
 
+        function createProductCard(product) {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <div class="product-image">
+                    <img src="${product.image || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNkNGFlMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5iYPC90ZXh0Pjwvc3ZnPg=='}" alt="${product.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzJhMmEyYSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNkNGFlMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj7wn5iYPC90ZXh0Pjwvc3ZnPg=='">
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${getCategoryName(product.category)}</div>
+                    <h3 class="product-title">${product.name}</h3>
+                    <p>${product.description}</p>
+                    <div class="product-price">Rs ${product.price || 0}</div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-small" onclick="openOrderModal(${product.id})">Order Now</button>
+                        ${product.stock < 10 ? `<span style="color: #ff4444; font-size: 12px;">Low Stock: ${product.stock}</span>` : ''}
+                    </div>
+                </div>
+            `;
+            return productCard;
+        }
+
+        function getCategoryName(category) {
+            const categories = {
+                'bracelets': 'Bracelets',
+                'rings': 'Rings',
+                'chains': 'Chains & Necklaces',
+                'watches': 'Watches',
+                'cufflinks': 'Cufflinks'
+            };
+            return categories[category] || category || 'Uncategorized';
+        }
+
+        // ========== ADMIN PRODUCTS LIST ==========
         function displayAdminProductsList() {
             const table = document.getElementById('adminProductsTable');
             table.innerHTML = '';
@@ -2988,15 +3402,80 @@
             });
         }
 
-        function getCategoryName(category) {
-            const categories = {
-                'bracelets': 'Bracelets',
-                'rings': 'Rings',
-                'chains': 'Chains & Necklaces',
-                'watches': 'Watches',
-                'cufflinks': 'Cufflinks'
-            };
-            return categories[category] || category || 'Uncategorized';
+        // ========== ORDER MANAGEMENT ==========
+        function displayAdminOrders() {
+            const table = document.getElementById('adminOrdersTable');
+            table.innerHTML = '';
+            
+            document.getElementById('totalOrdersCount').textContent = orders.length;
+            
+            if (orders.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 30px; color: #999;">
+                            <i class="fas fa-shopping-cart" style="font-size: 48px; margin-bottom: 15px;"></i>
+                            <p>No orders yet.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            orders.slice(0, 20).forEach(order => { // Show last 20 orders
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${order.id}</strong></td>
+                    <td>
+                        <strong>${order.customer}</strong><br>
+                        <small>${order.email}</small>
+                    </td>
+                    <td>${order.product} (${order.productCode})</td>
+                    <td>${order.amount}</td>
+                    <td>${new Date(order.date).toLocaleDateString()}</td>
+                    <td>
+                        <span class="status-${order.status}">
+                            ${order.status === 'pending' ? 'Pending' : 'Completed'}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-small delete-btn" onclick="deleteOrder('${order.id}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </td>
+                `;
+                table.appendChild(row);
+            });
+        }
+
+        function refreshOrdersList() {
+            displayAdminOrders();
+            showNotification('Orders list refreshed');
+        }
+
+        function deleteOrder(orderId) {
+            if (confirm('Are you sure you want to delete this order?')) {
+                const index = orders.findIndex(o => o.id === orderId);
+                if (index !== -1) {
+                    orders.splice(index, 1);
+                    saveToLocalStorage();
+                    displayAdminOrders();
+                    showNotification('Order deleted successfully');
+                }
+            }
+        }
+
+        function deleteAllOrders() {
+            if (orders.length === 0) {
+                showNotification('No orders to delete', 'error');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete ALL ${orders.length} orders? This action cannot be undone!`)) {
+                orders = [];
+                saveToLocalStorage();
+                displayAdminOrders();
+                showNotification('All orders have been deleted');
+            }
         }
 
         // ========== PRODUCT CRUD OPERATIONS ==========
@@ -3060,7 +3539,8 @@
             }
             
             saveToLocalStorage();
-            displayProducts();
+            loadFeaturedProducts();
+            loadAllProducts();
             displayAdminProductsList();
             displayStockTable();
             updateStockCalculations();
@@ -3118,7 +3598,8 @@
             
             products.push(newProduct);
             saveToLocalStorage();
-            displayProducts();
+            loadFeaturedProducts();
+            loadAllProducts();
             displayAdminProductsList();
             displayStockTable();
             updateStockCalculations();
@@ -3178,7 +3659,8 @@
                 };
                 
                 saveToLocalStorage();
-                displayProducts();
+                loadFeaturedProducts();
+                loadAllProducts();
                 displayAdminProductsList();
                 displayStockTable();
                 updateStockCalculations();
@@ -3248,7 +3730,8 @@
                     products.splice(index, 1);
                     
                     saveToLocalStorage();
-                    displayProducts();
+                    loadFeaturedProducts();
+                    loadAllProducts();
                     displayAdminProductsList();
                     displayStockTable();
                     updateStockCalculations();
@@ -3291,7 +3774,8 @@
                 products = [];
                 
                 saveToLocalStorage();
-                displayProducts();
+                loadFeaturedProducts();
+                loadAllProducts();
                 displayAdminProductsList();
                 displayStockTable();
                 updateStockCalculations();
@@ -3310,7 +3794,7 @@
                 showNotification(`All ${deletedCount} products have been deleted`);
                 
                 const emailBody = `All products (${deletedCount} items) have been deleted from Aura Collection.\n\nDate: ${new Date().toLocaleString()}`;
-                sendAdminEmail('All Products Deleted', emailBody);
+                    sendAdminEmail('All Products Deleted', emailBody);
             }
         }
 
@@ -3321,7 +3805,7 @@
             showNotification('Products list refreshed');
         }
 
-        // ========== ORDER MANAGEMENT ==========
+        // ========== ORDER MODAL FUNCTIONS ==========
         function openOrderModal(productId) {
             currentOrderProduct = products.find(p => p.id === productId);
             if (!currentOrderProduct) {
@@ -3379,10 +3863,12 @@
             orders.unshift(orderData);
             
             saveToLocalStorage();
-            displayProducts();
+            loadFeaturedProducts();
+            loadAllProducts();
             displayAdminProductsList();
             displayStockTable();
             updateStockCalculations();
+            displayAdminOrders();
             
             if (window.firebaseDatabase) {
                 try {
@@ -3504,7 +3990,8 @@ Order placed at Aura Collection Gents Jewelry.
             }
             
             updateAdminSettingsDisplay();
-            displayProducts();
+            showHomePage();
+            loadFeaturedProducts();
             displayAdminProductsList();
             displayStockTable();
             updateStockCalculations();
